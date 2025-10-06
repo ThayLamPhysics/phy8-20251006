@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Vật Lý 8: Moment Lực - Thầy Lâm (Phiên bản Trung Thu)</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: {
+        fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B112D; /* Deep night blue */
+            background-image: radial-gradient(circle at 10% 10%, rgba(255, 215, 0, 0.1), transparent 50%),
+                              radial-gradient(circle at 80% 90%, rgba(255, 100, 100, 0.1), transparent 50%);
+        }
+        .gradient-cta {
+            background-image: linear-gradient(to right, #F97316, #EF4444); /* Orange to Red */
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            color: #D1D5DB; /* Light gray for inactive tabs */
+        }
+        .tab-btn.active {
+            border-bottom-color: #F59E0B; /* Amber/Gold */
+            color: #FBBF24; /* Sunny Yellow */
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .content-panel {
+            background-color: rgba(17, 24, 39, 0.8); /* Dark background with opacity */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="text-gray-200">
+
+    <!-- Landing Page (Book Cover) -->
+    <div id="landing-page" class="fixed inset-0 bg-[#0B112D] flex flex-col items-center justify-center z-50 transition-opacity duration-1000">
+        <!-- Ad Banner -->
+        <div id="ad-banner" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg flex items-start space-x-2 max-w-xs transition-opacity duration-300">
+            <img src="https://i.imgur.com/U33Y44R.png" alt="Ad Image" class="w-24 h-auto rounded">
+            <div class="text-gray-800">
+                <p class="text-sm font-semibold text-red-600">Vui Tết Trung Thu!</p>
+                <p class="text-xs text-gray-500">Nhận ngay khóa học Vật Lý với ưu đãi đêm rằm.</p>
+            </div>
+            <button id="close-ad" class="text-gray-400 hover:text-gray-800">&times;</button>
+        </div>
+        
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-yellow-300 mb-2">Bài học: Moment Lực</h1>
+            <p class="text-xl md:text-2xl text-orange-400 mb-8">Đêm hội Trăng Rằm cùng Thầy Lâm</p>
+            <button id="start-learning-btn" class="text-white font-bold py-3 px-8 rounded-full gradient-cta shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300">
+                Phá cỗ thôi!
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container mx-auto p-4 md:p-8 opacity-0 transition-opacity duration-1000" style="display: none;">
+        <!-- Tab Navigation -->
+        <div class="border-b border-gray-700 mb-8">
+            <nav class="flex flex-wrap justify-center -mb-px space-x-4 sm:space-x-8" aria-label="Tabs">
+                <button class="tab-btn active text-lg font-semibold py-4 px-1" data-tab="intro">
+                    Giới thiệu
+                </button>
+                <button class="tab-btn text-lg font-semibold py-4 px-1" data-tab="topic1">
+                    Moment Lực là gì?
+                </button>
+                <button class="tab-btn text-lg font-semibold py-4 px-1" data-tab="topic2">
+                    Cân bằng của vật rắn
+                </button>
+                <button class="tab-btn text-lg font-semibold py-4 px-1" data-tab="quiz">
+                    Thử tài
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div>
+            <!-- Intro Tab -->
+            <div id="intro" class="tab-content">
+                <div class="content-panel relative p-8 rounded-xl shadow-md overflow-hidden">
+                    <!-- Decorative Moon and Stars -->
+                    <div class="absolute -top-2 -right-2 text-yellow-300 opacity-20 transform rotate-12">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21.64,13.2a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-10.85-10.9,1,1,0,0,0-.19-1,1,1,0,0,0-1-1,10.06,10.06,0,0,0-7,17.2A10,10,0,0,0,12.75,22,10.13,10.13,0,0,0,21.78,14.25,1,1,0,0,0,21.64,13.2Z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-20 left-10 text-yellow-200 opacity-30 text-xs animate-pulse">★</div>
+                    <div class="absolute top-10 left-24 text-yellow-200 opacity-20 text-sm animate-pulse delay-500">✦</div>
+                    <div class="absolute bottom-10 right-20 text-yellow-200 opacity-30 animate-pulse delay-300">✧</div>
+                    <div class="absolute bottom-16 right-40 text-yellow-200 opacity-20 text-lg animate-pulse delay-700">★</div>
+
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-bold text-yellow-400 mb-4">Câu chuyện về chiếc vương miện</h2>
+                        <div class="prose prose-invert max-w-none text-lg leading-relaxed">
+                            <p>Các em thân mến,</p>
+                            <p>Dưới ánh trăng rằm đêm nay, thầy muốn kể cho các em nghe một câu chuyện. Ngày xửa ngày xưa, ở vương quốc Syracuse, có một vị vua tên là Hiero II. Ông ra lệnh cho một người thợ kim hoàn làm một chiếc vương miện bằng vàng ròng. Khi nhận được vương miện, nhà vua rất hài lòng, nhưng lại nghi ngờ người thợ đã gian lận, pha bạc vào trong vương miện.</p>
+                            <p>Nhà vua bèn triệu tập nhà bác học vĩ đại nhất, Archimedes, và giao cho ông một nhiệm vụ khó khăn: "Hãy tìm cách kiểm tra xem chiếc vương miện này có phải làm từ vàng nguyên chất hay không, nhưng tuyệt đối không được làm hỏng nó."</p>
+                            <p>Archimedes đã suy nghĩ rất nhiều ngày. Cho đến một hôm, khi ông bước vào bồn tắm, ông nhận thấy nước trong bồn dâng lên và tràn ra ngoài. Một ý tưởng chợt lóe lên như ánh trăng rằm! Ông sung sướng la lớn: "Eureka! Eureka!" (Tìm ra rồi! Tìm ra rồi!).</p>
+                            <p>Cũng giống như Archimedes, để hiểu về thế giới vật lý, chúng ta cần phải quan sát những hiện tượng tưởng chừng đơn giản nhất. Hôm nay, chúng ta sẽ cùng nhau khám phá một khái niệm cũng không kém phần thú vị, giúp giải thích tại sao một đứa trẻ nhỏ lại có thể nâng một người lớn lên bằng chiếc bập bênh. Đó chính là **Moment Lực**.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 1 Tab -->
+            <div id="topic1" class="tab-content" style="display: none;">
+                 <div class="grid md:grid-cols-2 gap-8">
+                    <div class="content-panel p-8 rounded-xl shadow-md">
+                        <h2 class="text-3xl font-bold text-yellow-400 mb-4">1. Moment Lực là gì?</h2>
+                        <div class="prose prose-invert max-w-none text-lg leading-relaxed space-y-4">
+                            <p>Các em hãy tưởng tượng mình đang cố gắng mở một cánh cửa. Nếu các em đẩy vào gần bản lề, cánh cửa sẽ rất khó di chuyển. Nhưng nếu các em đẩy vào tay nắm cửa, ở xa bản lề, cánh cửa sẽ mở ra một cách dễ dàng.</p>
+                            <p>Đại lượng đặc trưng cho tác dụng làm quay của lực chính là **moment lực**.</p>
+                            <h3 class="font-semibold text-xl text-orange-400">Công thức tính Moment Lực:</h3>
+                            <p>Moment lực được tính bằng tích của độ lớn của lực và "cánh tay đòn" của lực đó.</p>
+                            <div class="bg-gray-900 p-4 rounded-lg text-center">
+                               <p class="text-2xl font-mono text-yellow-300"> $M = F \cdot d$ </p>
+                            </div>
+                            <p>Trong đó:
+                                <ul class="list-disc list-inside">
+                                    <li><b>M</b> là moment lực (đơn vị: N.m).</li>
+                                    <li><b>F</b> là độ lớn của lực tác dụng (đơn vị: N).</li>
+                                    <li><b>d</b> là cánh tay đòn (đơn vị: m).</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="content-panel p-8 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-4 text-center">Mô phỏng: Chiếc bập bênh Trung Thu</h3>
+                        <div id="seesaw-simulation" class="w-full h-64 md:h-80 flex flex-col items-center justify-center">
+                             <svg id="seesaw-svg" width="100%" height="100%" viewBox="0 0 400 200">
+                                <!-- Pivot -->
+                                <polygon points="190,150 210,150 200,130" fill="#F59E0B"/>
+                                <!-- Beam -->
+                                <rect id="seesaw-beam" x="50" y="125" width="300" height="10" fill="#EF4444" transform-origin="200 130" rx="5"/>
+                                <!-- Weights -->
+                                <rect id="weight-left" width="20" height="20" fill="#B91C1C" />
+                                <rect id="weight-right" width="20" height="20" fill="#B91C1C" />
+                            </svg>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4">
+                            <!-- Left Side Controls -->
+                            <div class="space-y-4">
+                                <h4 class="font-semibold text-center text-gray-300">Bên Trái</h4>
+                                <div>
+                                    <label for="force-left" class="block text-sm font-medium text-gray-300">Lực (N): <span id="force-left-value">50</span> N</label>
+                                    <input id="force-left" type="range" min="10" max="100" value="50" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div>
+                                    <label for="dist-left" class="block text-sm font-medium text-gray-300">Khoảng cách (m): <span id="dist-left-value">1.2</span> m</label>
+                                    <input id="dist-left" type="range" min="10" max="140" value="120" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div class="text-center bg-gray-900 p-2 rounded-lg">
+                                    <p class="text-sm">Moment: <span id="moment-left-value" class="font-bold text-yellow-300">60.0</span> N.m</p>
+                                </div>
+                            </div>
+                            <!-- Right Side Controls -->
+                            <div class="space-y-4">
+                                <h4 class="font-semibold text-center text-gray-300">Bên Phải</h4>
+                                <div>
+                                    <label for="force-right" class="block text-sm font-medium text-gray-300">Lực (N): <span id="force-right-value">50</span> N</label>
+                                    <input id="force-right" type="range" min="10" max="100" value="50" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div>
+                                    <label for="dist-right" class="block text-sm font-medium text-gray-300">Khoảng cách (m): <span id="dist-right-value">1.2</span> m</label>
+                                    <input id="dist-right" type="range" min="10" max="140" value="120" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div class="text-center bg-gray-900 p-2 rounded-lg">
+                                    <p class="text-sm">Moment: <span id="moment-right-value" class="font-bold text-yellow-300">60.0</span> N.m</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 2 Tab -->
+            <div id="topic2" class="tab-content" style="display: none;">
+                <div class="grid md:grid-cols-2 gap-8">
+                     <div class="content-panel p-8 rounded-xl shadow-md">
+                        <h2 class="text-3xl font-bold text-yellow-400 mb-4">2. Điều kiện cân bằng của vật rắn</h2>
+                        <div class="prose prose-invert max-w-none text-lg leading-relaxed space-y-4">
+                            <p>Hãy nghe câu chuyện về nghệ sĩ đi trên dây. Anh ta bước đi trên sợi dây mảnh căng giữa hai tòa nhà cao tầng. Trong tay anh là một cây sào dài. Tại sao anh ta lại cần cây sào đó?</p>
+                            <p>Cây sào đó chính là "bí quyết" giữ thăng bằng. Khi anh ta cảm thấy mình hơi nghiêng về bên trái, anh ta sẽ điều chỉnh cây sào một chút về bên phải, và ngược lại. Cây sào đã tạo ra các moment lực giúp cân bằng, giữ cho anh ta không bị ngã.</p>
+                            <p>Điều này dẫn chúng ta đến **Quy tắc moment lực**.</p>
+                            <h3 class="font-semibold text-xl text-orange-400">Phát biểu quy tắc:</h3>
+                            <div class="bg-gray-900 p-4 rounded-lg">
+                                <p>Để một vật có trục quay cố định ở trạng thái cân bằng, tổng moment lực làm vật quay cùng chiều kim đồng hồ phải bằng tổng moment lực làm vật quay ngược chiều kim đồng hồ.</p>
+                                <p class="text-xl font-mono text-yellow-300 text-center mt-2">$ \sum M_{\text{cùng chiều}} = \sum M_{\text{ngược chiều}} $</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="content-panel p-8 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-4 text-center">Mô phỏng: Chú Cuội đi trên dây</h3>
+                        <div id="walker-simulation" class="w-full h-64 md:h-80 flex items-center justify-center overflow-hidden">
+                             <svg id="walker-svg" width="100%" height="100%" viewBox="0 0 400 200">
+                                <!-- Rope -->
+                                <line x1="0" y1="150" x2="400" y2="150" stroke="#fcd34d" stroke-width="2" />
+                                <!-- Walker Group -->
+                                <g id="walker-group" transform="translate(200 100)" transform-origin="0 50">
+                                    <!-- Body -->
+                                    <line x1="0" y1="10" x2="0" y2="50" stroke="#F97316" stroke-width="4" />
+                                    <!-- Head -->
+                                    <circle cx="0" cy="0" r="10" fill="#F97316" />
+                                    <!-- Balancing Pole -->
+                                    <line id="balancing-pole" x1="-70" y1="20" x2="70" y2="20" stroke="#f59e0b" stroke-width="5" transform-origin="0 20" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="text-center text-gray-400 mt-4 italic">Quan sát cách Chú Cuội điều chỉnh sào để giữ thăng bằng.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div id="quiz" class="tab-content" style="display: none;">
+                <div class="content-panel p-4 md:p-8 rounded-xl shadow-md">
+                    <h2 class="text-3xl font-bold text-yellow-400 mb-4">Bài kiểm tra kiến thức</h2>
+                    <p class="text-gray-400 mb-6">Hoàn thành bài kiểm tra dưới đây để củng cố kiến thức nhé!</p>
+                    <iframe src="https://phy8-20251006.netlify.app/"
+                            class="w-full h-[600px] md:h-[800px] border-2 border-yellow-500/50 rounded-lg"
+                            title="Bài kiểm tra Vật Lý 8"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- General Page Logic ---
+            const landingPage = document.getElementById('landing-page');
+            const mainContent = document.getElementById('main-content');
+            const startLearningBtn = document.getElementById('start-learning-btn');
+            const adBanner = document.getElementById('ad-banner');
+            const closeAdBtn = document.getElementById('close-ad');
+
+            startLearningBtn.addEventListener('click', () => {
+                landingPage.style.opacity = '0';
+                setTimeout(() => {
+                    landingPage.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                    }, 50);
+                }, 1000);
+            });
+            
+            closeAdBtn.addEventListener('click', () => {
+                adBanner.style.opacity = '0';
+                 setTimeout(() => {
+                    adBanner.style.display = 'none';
+                }, 300);
+            });
+
+            // --- Tab Navigation Logic ---
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+
+                    // Update button styles
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Show/hide content
+                    tabContents.forEach(content => {
+                        if (content.id === tabId) {
+                            content.style.display = 'block';
+                        } else {
+                            content.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- Simulation 1: Seesaw ---
+            const forceLeftSlider = document.getElementById('force-left');
+            const forceRightSlider = document.getElementById('force-right');
+            const distLeftSlider = document.getElementById('dist-left');
+            const distRightSlider = document.getElementById('dist-right');
+
+            const forceLeftValue = document.getElementById('force-left-value');
+            const forceRightValue = document.getElementById('force-right-value');
+            const distLeftValue = document.getElementById('dist-left-value');
+            const distRightValue = document.getElementById('dist-right-value');
+            const momentLeftValue = document.getElementById('moment-left-value');
+            const momentRightValue = document.getElementById('moment-right-value');
+
+            const seesawBeam = document.getElementById('seesaw-beam');
+            const weightLeft = document.getElementById('weight-left');
+            const weightRight = document.getElementById('weight-right');
+
+            function updateSeesaw() {
+                const forceL = parseInt(forceLeftSlider.value);
+                const forceR = parseInt(forceRightSlider.value);
+                const distL_svg = parseInt(distLeftSlider.value);
+                const distR_svg = parseInt(distRightSlider.value);
+                
+                // Update UI display values
+                forceLeftValue.textContent = forceL;
+                forceRightValue.textContent = forceR;
+                // Convert SVG distance to meters for display
+                const distL_m = (distL_svg / 100).toFixed(2);
+                const distR_m = (distR_svg / 100).toFixed(2);
+                distLeftValue.textContent = distL_m;
+                distRightValue.textContent = distR_m;
+                
+                // Calculate moments
+                const momentL = forceL * distL_m;
+                const momentR = forceR * distR_m;
+                momentLeftValue.textContent = momentL.toFixed(1);
+                momentRightValue.textContent = momentR.toFixed(1);
+
+                const netMoment = momentL - momentR;
+                
+                // Determine rotation angle
+                const maxAngle = 20;
+                const rotationFactor = 0.1; 
+                let angle = netMoment * rotationFactor;
+                angle = Math.max(-maxAngle, Math.min(maxAngle, angle));
+
+                // Apply rotation to the beam
+                seesawBeam.style.transition = 'transform 0.4s ease-out';
+                seesawBeam.style.transform = `rotate(${-angle}deg)`;
+
+                // Calculate new positions for weights to keep them upright
+                const angleRad = -angle * Math.PI / 180;
+                const pivotX = 200;
+                const pivotY = 130; // Center of rotation
+                const beamHeight = 10;
+
+                // Left weight position
+                const leftX = pivotX - distL_svg * Math.cos(angleRad);
+                const leftY = pivotY - distL_svg * Math.sin(angleRad);
+                weightLeft.setAttribute('x', leftX - 10); // 10 is half width
+                weightLeft.setAttribute('y', leftY - 20 - (beamHeight/2)); // 20 is height, place on top of beam
+
+                // Right weight position
+                const rightX = pivotX + distR_svg * Math.cos(angleRad);
+                const rightY = pivotY + distR_svg * Math.sin(angleRad);
+                weightRight.setAttribute('x', rightX - 10);
+                weightRight.setAttribute('y', rightY - 20 - (beamHeight/2));
+
+            }
+
+            [forceLeftSlider, forceRightSlider, distLeftSlider, distRightSlider].forEach(slider => {
+                slider.addEventListener('input', updateSeesaw);
+            });
+            updateSeesaw();
+
+
+            // --- Simulation 2: Tightrope Walker ---
+            const walkerGroup = document.getElementById('walker-group');
+            const balancingPole = document.getElementById('balancing-pole');
+            let walkerAngle = 0;
+            let walkerVelocity = 0;
+            const wobbleFactor = 0.05; // "wind"
+            const correctionFactor = -0.1; // how fast he corrects
+            const damping = 0.98;
+
+            function animateWalker() {
+                // Apply a random "wobble"
+                walkerVelocity += (Math.random() - 0.5) * wobbleFactor;
+
+                // The artist corrects
+                walkerVelocity += walkerAngle * correctionFactor;
+
+                // Damping to slow down
+                walkerVelocity *= damping;
+                walkerAngle += walkerVelocity;
+                
+                // Clamp max angle
+                walkerAngle = Math.max(-10, Math.min(10, walkerAngle));
+
+                // The pole corrects in the opposite direction
+                const poleAngle = -walkerAngle * 2;
+                
+                walkerGroup.setAttribute('transform', `translate(200 100) rotate(${walkerAngle})`);
+                balancingPole.setAttribute('transform', `rotate(${poleAngle})`);
+                
+                requestAnimationFrame(animateWalker);
+            }
+            animateWalker();
+            
+        });
+    </script>
+</body>
+</html>
+
+
